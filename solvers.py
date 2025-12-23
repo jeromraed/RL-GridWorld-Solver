@@ -10,9 +10,12 @@ def extract_policy(V, rewards):
     
     for i in range(env.GRID_SIZE):
         for j in range(env.GRID_SIZE):
+            if env.is_terminal(i,j):
+                policy[i,j]='Terminal'
+                continue
+        
             best_action = None
             best_q_value = float('-inf')
-            
             for action in env.ACTIONS:
                 val = 0
                 transitions = env.get_transitions(i, j, action)
@@ -28,7 +31,7 @@ def extract_policy(V, rewards):
             
     return policy
 
-def value_iteration(r1, r2, threshold=1e-20):
+def value_iteration(r1, r2, threshold=1e-10):
     """
     Standard Value Iteration algorithm.
     """
@@ -41,6 +44,9 @@ def value_iteration(r1, r2, threshold=1e-20):
         
         for i in range(env.GRID_SIZE):
             for j in range(env.GRID_SIZE):
+                if env.is_terminal(i,j):
+                    continue
+
                 action_values = []
                 for action in env.ACTIONS:
                     expected_val = 0
@@ -71,6 +77,10 @@ def policy_iteration(r1, r2):
     
     # 1. Initialize random policy
     policy = np.random.choice(env.ACTIONS, (env.GRID_SIZE, env.GRID_SIZE))
+    for i in range(env.GRID_SIZE):
+        for j in range(env.GRID_SIZE):
+            if env.is_terminal(i,j):
+                policy[i,j]='Terminal'
     V = np.zeros((env.GRID_SIZE, env.GRID_SIZE))
     
     while True:
@@ -81,6 +91,8 @@ def policy_iteration(r1, r2):
             new_V = np.copy(V)
             for i in range(env.GRID_SIZE):
                 for j in range(env.GRID_SIZE):
+                    if env.is_terminal(i,j):
+                        continue
                     action = policy[i, j]
                     val = 0
                     transitions = env.get_transitions(i, j, action)
@@ -92,7 +104,7 @@ def policy_iteration(r1, r2):
                     delta = max(delta, abs(val - V[i, j]))
             
             V = new_V
-            if delta < 1e-4:
+            if delta < 1e-10:
                 break
         
         # 3. Policy Improvement
