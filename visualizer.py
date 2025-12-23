@@ -1,12 +1,13 @@
 import numpy as np
 import environment as env
 
+symbols = {'UP': '^', 'DOWN': 'v', 'LEFT': '<', 'RIGHT': '>','Terminal':'T'}
+
 def print_results(r1, r2, policy, V=None):
     """
     Prints a single policy grid. 
     Optionally prints the Value grid (V) if provided.
     """
-    symbols = {'UP': '^', 'DOWN': 'v', 'LEFT': '<', 'RIGHT': '>'}
     
     print(f"\n{'-'*40}")
     print(f"Results for R1={r1}, R2={r2}")
@@ -33,8 +34,6 @@ def compare_policies(r1, r2, policy_vi, policy_pi):
     """
     Prints two 5x5 policy grids side-by-side for easy comparison.
     """
-    symbols = {'UP': '^', 'DOWN': 'v', 'LEFT': '<', 'RIGHT': '>'}
-    
     print(f"\n{'='*65}")
     print(f"Comparison for Scenario: R1={r1}, R2={r2}")
     print(f"{'='*65}")

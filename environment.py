@@ -5,6 +5,9 @@ GAMMA = 0.95
 ACTIONS = ['UP', 'DOWN', 'LEFT', 'RIGHT']
 GRID_SIZE = 5
 
+def is_terminal(i,j):
+    return (i==0 and j==0) or (i==0 and j==4)
+
 def get_rewards(r1, r2):
     """
     Constructs the 5x5 reward grid based on R1 and R2.
